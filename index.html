@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="J. Sharon, aerospace engineer: thermal systems, CFD and hypersonics. Internships at ISRO (VSSC, URSC) and DRDO CABS.">
+<title>J. Sharon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark deep-space blue, single theme by choice. 3D hero (text left, live capsule-in-hypersonic-flow scene right), stat strip, glowing timeline, glass tilt cards. */
+:root{
+  color-scheme:dark;
+  --bg:#050b1a;
+  --bg-2:#0a1430;
+  --panel:rgba(18,36,82,.45);
+  --panel-solid:#0d1a3d;
+  --line:rgba(120,170,255,.18);
+  --ink:#e8f0ff;
+  --muted:#9fb3d9;
+  --blue:#3b82f6;
+  --cyan:#38d6ff;
+  --violet:#7c8cff;
+  --heat:#ff9a3c;
+  --display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.7;
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(59,130,246,.22), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 30%, rgba(56,214,255,.10), transparent 60%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+a{color:var(--cyan);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:72rem;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* nav */
+header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:rgba(5,11,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;padding-block:.8rem}
+.brand{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 24px var(--blue);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.6);opacity:.6}}
+nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;list-style:none;margin:0;padding:0;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::after{ /* perspective grid floor */
+  content:"";position:absolute;left:-50%;right:-50%;bottom:-40%;height:80%;
+  background-image:linear-gradient(rgba(56,214,255,.16) 1px, transparent 1px),linear-gradient(90deg, rgba(56,214,255,.16) 1px, transparent 1px);
+  background-size:56px 56px;transform:perspective(500px) rotateX(62deg);transform-origin:center top;
+  mask-image:linear-gradient(to top, #000 10%, transparent 75%);-webkit-mask-image:linear-gradient(to top, #000 10%, transparent 75%);
+  animation:grid 6s linear infinite;pointer-events:none;z-index:0
+}
+@keyframes grid{to{background-position:0 56px}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:2rem;padding-block:4.5rem 4rem}
+.tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(56,214,255,.35);background:rgba(56,214,255,.07);border-radius:999px;padding:.3rem .8rem;margin-bottom:1.3rem}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,8vw,5rem);line-height:1;margin:0 0 1rem;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#ffffff 10%,#9cc7ff 45%,var(--cyan) 70%,#ffffff 95%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{50%{background-position:100% 0}}
+.role{color:var(--muted);font-size:1.02rem;margin:0 0 1.5rem}
+.lede{font-family:var(--display);font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.5;font-weight:400;margin:0 0 1.2rem;max-width:34ch}
+.lede b{color:var(--cyan);font-weight:600}
+.hero p.more{color:var(--muted);max-width:58ch;margin:0 0 1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{font:600 .95rem var(--body);display:inline-flex;align-items:center;gap:.5rem;border-radius:12px;padding:.75rem 1.2rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s, box-shadow .2s, background .2s}
+.btn.primary{color:#04101f;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 8px 30px -8px rgba(56,214,255,.6)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(56,214,255,.8)}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.03);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.email{font-family:var(--mono);font-size:.82rem;color:var(--muted);user-select:all;margin-top:.9rem;display:block}
+
+.stage{position:relative;aspect-ratio:1/0.9;max-width:100%;min-width:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle, rgba(59,130,246,.35), transparent 65%);filter:blur(20px)}
+.hud{position:absolute;font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.06em;line-height:1.5;pointer-events:none}
+.hud b{color:var(--cyan);font-weight:500}
+.hud.tl{top:6%;left:2%}
+.hud.br{bottom:6%;right:2%;text-align:right}
+.hud.br b{color:var(--heat)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;padding-block:2.5rem}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+.stat .n{font-family:var(--display);font-weight:700;font-size:2.1rem;line-height:1.1;background:linear-gradient(135deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:.88rem}
+
+/* sections */
+section.block{padding-block:3.5rem}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head .k{font-family:var(--mono);font-size:.78rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,4vw,2.3rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.12rem;margin:0;line-height:1.35}
+
+/* interests */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);background:rgba(59,130,246,.08);border-radius:999px;padding:.45rem 1rem;font-size:.95rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.chips li:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 24px -10px var(--cyan)}
+
+/* timeline */
+.timeline{position:relative;display:flex;flex-direction:column;gap:1.4rem;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:.45rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--cyan),var(--blue) 60%,transparent)}
+.job{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.5rem}
+.job::before{content:"";position:absolute;left:-1.85rem;top:1.7rem;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;align-items:baseline}
+.when{font-family:var(--mono);font-size:.8rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.org{color:var(--muted);margin:.15rem 0 .7rem;font-size:.95rem}
+.job ul{margin:0;padding-left:1.1rem}
+.job li{margin-bottom:.3rem}
+.mini{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.8rem 0 0}
+.mini li{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.05rem .5rem;margin:0}
+
+/* cards with 3D tilt */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;perspective:1000px}
+.card{position:relative;background:linear-gradient(160deg,rgba(30,58,130,.55),rgba(10,20,48,.7));border:1px solid var(--line);border-radius:18px;padding:1.4rem;transform-style:preserve-3d;transition:transform .25s ease, border-color .25s, box-shadow .25s;will-change:transform}
+.card:hover{border-color:rgba(56,214,255,.5);box-shadow:0 20px 50px -20px rgba(56,214,255,.45)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(18rem 12rem at var(--mx,50%) var(--my,0%), rgba(56,214,255,.16), transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover::after{opacity:1}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:1rem;background:rgba(56,214,255,.12);border:1px solid rgba(56,214,255,.3);transform:translateZ(30px)}
+.card .ic svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{transform:translateZ(20px)}
+.card p{color:var(--muted);margin:.5rem 0 0;font-size:.95rem}
+.metric{display:inline-block;margin-top:.9rem;font-family:var(--mono);font-size:.8rem;color:var(--heat);background:rgba(255,154,60,.1);border:1px solid rgba(255,154,60,.35);border-radius:6px;padding:.1rem .55rem;transform:translateZ(25px)}
+
+/* publications */
+.pubs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;counter-reset:p}
+.pubs li{counter-increment:p;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+.pubs li::before{content:"0" counter(p);font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;color:transparent;-webkit-text-stroke:1px var(--cyan)}
+.pubs .v{color:var(--muted);font-size:.92rem;display:block;margin-top:.25rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+.skill h3{font-size:.95rem;color:var(--cyan);font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem}
+.skill .chips li{font-size:.86rem;padding:.3rem .75rem}
+
+footer{border-top:1px solid var(--line);padding-block:2rem 3rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:3rem 2.5rem}
+  .stage{aspect-ratio:1/0.75}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .grid,.skills{grid-template-columns:minmax(0,1fr)}
+  .timeline{padding-left:1.6rem}
+  .job::before{left:-1.45rem}
+  .pubs li{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  section.block{padding-block:2.5rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<!-- ===== NAVIGATION BAR: add/rename menu links here (href="#section-id") ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>J. Sharon</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== HERO: your name, intro text and buttons. Edit the text between the tags freely ===== -->
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <div>
+        <span class="tag">Thermal systems · CFD · Hypersonics</span>
+        <h1 id="name">J. Sharon</h1>
+        <p class="role">Aerospace Engineer · B.Tech, Karunya Institute of Technology and Sciences (2022–2026)</p>
+        <p class="lede">I study how heat moves through aerospace hardware, from <b>re-entry heat shields</b> to <b>avionics racks</b>.</p>
+        <p class="more">At ISRO's Vikram Sarabhai Space Centre I worked on a heat flux sensor for re-entry capsule thermal protection. At DRDO's Centre for Airborne Systems I ran ANSYS Fluent simulations of avionics cooling that became a SAROD 2026 paper. Next I want to go deeper into compressible flow, shock interactions and GPU-accelerated CFD.</p>
+        <div class="cta">
+          <a class="btn primary" href="#experience">View my work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/jsharon1174/" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="btn ghost" id="copy-email" type="button">Copy email</button>
+        </div>
+        <span class="email" id="email">sharonjohn.1174@gmail.com</span>
+      </div>
+      <div class="stage" aria-label="3D animation of a re-entry capsule in hypersonic flow, with a glowing heat shield and a bow shock" role="img">
+        <div class="halo"></div>
+        <canvas id="scene"></canvas>
+        <div class="hud tl">FLOW <b>M &gt; 5</b><br>BOW SHOCK · STAND-OFF</div>
+        <div class="hud br">HEAT SHIELD <b>q̇ max</b><br>TPS · SENSOR AT STAGNATION</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ===== HIGHLIGHTS: four number boxes. Change the number in class="n" and the label in class="l" ===== -->
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><div class="n">4</div><div class="l">research internships incl. ISRO &amp; DRDO</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">conference publications</div></div>
+      <div class="stat"><div class="n">50+</div><div class="l">CFD simulations on one combustion study</div></div>
+      <div class="stat"><div class="n">+30%</div><div class="l">heat dissipation, bio-inspired heat pipe</div></div>
+    </div>
+  </div>
+
+<!-- ===== RESEARCH INTERESTS: each <li> is one bubble. Copy a line to add one ===== -->
+  <section class="block" aria-labelledby="int-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Focus</span><h2 id="int-h">Research interests</h2></div>
+      <ul class="chips">
+        <li>Turbulence &amp; boundary layers</li>
+        <li>Compressible flow &amp; shock interactions</li>
+        <li>CFD (SST k–ω)</li>
+        <li>Thermal systems for aerospace &amp; satellites</li>
+        <li>Numerical methods &amp; PDE discretization</li>
+        <li>High-order &amp; GPU-accelerated solvers</li>
+      </ul>
+    </div>
+  </section>
+
+<!-- ===== EXPERIENCE: each <article class="job"> ... </article> is one entry. Copy a whole block and paste it at the top to add a new job ===== -->
+  <section class="block" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Trajectory</span><h2 id="exp-h">Research &amp; internships</h2></div>
+      <div class="timeline">
+        <article class="job">
+          <div class="job-top"><h3>Project Intern</h3><span class="when">Feb – May 2026</span></div>
+          <p class="org">Vikram Sarabhai Space Centre (VSSC), ISRO</p>
+          <ul><li>Experimental development of a heat flux sensor for the thermal protection systems of re-entry capsules.</li></ul>
+          <ul class="mini"><li>TPS</li><li>heat flux</li><li>instrumentation</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>Paid Intern</h3><span class="when">May 2025 – Feb 2026</span></div>
+          <p class="org">DRDO, Centre for Airborne Systems (CABS)</p>
+          <ul>
+            <li>Simulated airflow inside interconnected avionics racks in ANSYS Fluent: meshing, mesh independence, SST k–ω turbulence modelling and convergence analysis across inlet velocities and fan pressures.</li>
+            <li>Results went into a SAROD 2026 conference paper.</li>
+            <li>Extended the study to machine system racks, guided by Mr. R.V. Ramkumar and Mr. Jadi Chandrakumar.</li>
+          </ul>
+          <ul class="mini"><li>ANSYS Fluent</li><li>SST k–ω</li><li>grid independence</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>Intern</h3><span class="when">May – Jun 2024</span></div>
+          <p class="org">U R Rao Satellite Centre (URSC), ISRO</p>
+          <ul><li>Satellite thermal systems and heat pipe research with MATLAB and REFPROP, using AI/ML to optimise the process.</li></ul>
+          <ul class="mini"><li>heat pipes</li><li>MATLAB</li><li>REFPROP</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>Apprentice</h3><span class="when">Feb – May 2024</span></div>
+          <p class="org">Pulse detonation engine research, guided by Mr. Joshua R</p>
+          <ul><li>Combustion efficiency optimisation for pulse detonation engines with data-driven simulations in Python.</li></ul>
+          <ul class="mini"><li>combustion</li><li>Python</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== PROJECTS: each <article class="card"> ... </article> is one card. Copy one to add a project. The metric line is optional; delete it if you have no number ===== -->
+  <section class="block" id="projects" aria-labelledby="proj-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Builds</span><h2 id="proj-h">Projects</h2></div>
+      <div class="grid">
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 12c0-3 2-5 4-5M20 12c0 3-2 5-4 5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg></div>
+          <h3>Heat pipes with cuttlebone structures</h3>
+          <p>Bio-inspired heat pipe cooling, designed and analysed with thermal simulations and Python.</p>
+          <span class="metric">+30% heat dissipation</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg></div>
+          <h3>CFD of a combustion chamber</h3>
+          <p>50+ ANSYS Fluent runs on a compressible combustion chamber, reading pressure, temperature and velocity fields.</p>
+          <span class="metric">+20% combustion efficiency</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 13c4-5 12-6 20-1-8 2-14 3-20 1z"/></svg></div>
+          <h3>NACA airfoil for stealth applications</h3>
+          <p>Pressure distribution, lift, drag and L/D from simulation, validated against experiment.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 14l20-6-3 4 3 4-20-2zM9 12l-2-6M9 13l-2 6"/></svg></div>
+          <h3>Aircraft design: Embraer ERJ-145 NETRA</h3>
+          <p>Modelled in SOLIDWORKS with aerodynamic, geometric, weight and performance calculations.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
+          <h3>Acoustics</h3>
+          <p>Experimental and numerical study of sound propagation: testing, data analysis and simulation.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 4 11l-4 3-4-3c0-4 1-8 4-11zM8 13l-3 4h4M16 13l3 4h-4M11 19l1 3 1-3"/></svg></div>
+          <h3>Small-satellite launch vehicle</h3>
+          <p>Training with Omspace Rocket and Exploration on propulsion and vehicle design in CATIA.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== PUBLICATIONS: each <li> is one paper. Numbers 01, 02, 03 update automatically ===== -->
+  <section class="block" id="publications" aria-labelledby="pub-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Papers</span><h2 id="pub-h">Publications</h2></div>
+      <ol class="pubs">
+        <li><div><h3>Thermal Management of Avionics System Racks Using CFD: A Parametric Study on Airflow and Fan Pressure Effects</h3><span class="v">National Conference on Emerging Aerospace Engineering Technologies 2026, Ajeenkya DY Patil University; and SAROD 2026</span></div></li>
+        <li><div><h3>Combustion Behaviour of Ethane-Oxygen Mixtures</h3><span class="v">National Conference on Innovation Trends in Engineering and Technology, 2025</span></div></li>
+        <li><div><h3>Turbulence Detection Sensor using Python</h3><span class="v">Bannari Amman Institute of Technology</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+<!-- ===== SKILLS: each <li> inside a box is one skill chip ===== -->
+  <section class="block" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Toolkit</span><h2 id="skills-h">Skills</h2></div>
+      <div class="skills">
+        <div class="skill"><h3>Computing</h3><ul class="chips"><li>Python</li><li>MATLAB</li><li>Fortran</li><li>LaTeX</li></ul></div>
+        <div class="skill"><h3>Simulation</h3><ul class="chips"><li>ANSYS Fluent</li><li>Compressible flow</li><li>SST k–ω · k–ε</li><li>Mesh generation</li><li>Grid independence</li></ul></div>
+        <div class="skill"><h3>Numerical methods</h3><ul class="chips"><li>PDE discretization</li><li>FEA</li><li>Convergence analysis</li></ul></div>
+        <div class="skill"><h3>Design</h3><ul class="chips"><li>SOLIDWORKS</li><li>CATIA V5</li><li>AutoCAD</li><li>OriginPro</li><li>REFPROP</li></ul></div>
+        <div class="skill" style="grid-column:1/-1"><h3>Leadership</h3><ul class="chips"><li>Cultural Secretary · 4,000+ students</li><li>IAESTE Senior Coordinator</li><li>E-Cell Aerospace Coordinator</li><li>IgniteX Finalist</li><li>Self-Learning Excellence Award</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <span>© 2026 J. Sharon</span>
+    <span>sharonjohn.1174@gmail.com · <a href="https://www.linkedin.com/in/jsharon1174/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS: the 3D capsule animation and card effects. No need to edit these ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* copy email */
+document.getElementById('copy-email').addEventListener('click', function(){
+  var btn=this, el=document.getElementById('email');
+  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Email selected';}
+  try{navigator.clipboard.writeText(el.textContent).then(function(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy email'},1800)},sel);}catch(e){sel();}
+});
+
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* 3D tilt cards */
+if(!reduce && finePointer){
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      c.style.transform='rotateX('+((.5-y)*14)+'deg) rotateY('+((x-.5)*14)+'deg) translateZ(6px)';
+      c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
+}
+
+/* 3D hero: capsule in hypersonic flow */
+(function(){
+  var canvas=document.getElementById('scene');
+  if(!window.THREE || !canvas) return;
+  var renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true}); }catch(e){ return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+  camera.position.set(0.6,1.6,8.2); camera.lookAt(0,0,0);
+
+  var world=new THREE.Group(); scene.add(world);
+  var body=new THREE.Group(); world.add(body);
+
+  /* capsule profile (r, y): spherical heat shield then conical afterbody */
+  var pts=[], R=2.0, a0=Math.asin(1.2/R);
+  for(var i=0;i<=16;i++){var a=a0*i/16; pts.push(new THREE.Vector2(R*Math.sin(a), R-R*Math.cos(a)));}
+  pts.push(new THREE.Vector2(0.55,1.7)); pts.push(new THREE.Vector2(0.001,1.75));
+  var capGeo=new THREE.LatheGeometry(pts,48);
+  var capMat=new THREE.MeshStandardMaterial({color:0x0d1d44,metalness:.6,roughness:.35,emissive:0x0a1a3a});
+  var cap=new THREE.Mesh(capGeo,capMat); body.add(cap);
+  var wire=new THREE.LineSegments(new THREE.EdgesGeometry(capGeo,12),new THREE.LineBasicMaterial({color:0x38d6ff,transparent:true,opacity:.55}));
+  body.add(wire);
+  /* glowing heat shield */
+  var shieldPts=pts.slice(0,17);
+  var shield=new THREE.Mesh(new THREE.LatheGeometry(shieldPts,48),new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.85,side:THREE.DoubleSide}));
+  shield.scale.set(1.01,0.98,1.01); shield.position.y=-0.015; body.add(shield);
+  /* sensor dot at stagnation point */
+  var sensor=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),new THREE.MeshBasicMaterial({color:0xffffff}));
+  sensor.position.y=-0.04; body.add(sensor);
+  body.rotation.z=-Math.PI/2; body.position.x=-0.9;
+
+  /* bow shock shell */
+  var sp=[]; for(var j=0;j<=24;j++){var r=2.3*j/24; sp.push(new THREE.Vector2(r,0.35*r*r));}
+  var shockMat=new THREE.MeshBasicMaterial({color:0x38d6ff,transparent:true,opacity:.12,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+  var shock=new THREE.Mesh(new THREE.LatheGeometry(sp,48),shockMat);
+  shock.rotation.z=-Math.PI/2; shock.position.x=-1.35; world.add(shock);
+  var shockWire=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.LatheGeometry(sp,24)),new THREE.LineBasicMaterial({color:0x7c8cff,transparent:true,opacity:.12}));
+  shockWire.rotation.z=-Math.PI/2; shockWire.position.x=-1.35; world.add(shockWire);
+
+  /* flow particles */
+  var N=1400, pos=new Float32Array(N*3), col=new Float32Array(N*3), base=[];
+  for(var k=0;k<N;k++){ base.push({x:-6+Math.random()*12, r:Math.sqrt(Math.random())*2.6, th:Math.random()*Math.PI*2, v:2+Math.random()*1.5}); }
+  var pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var pm=new THREE.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false});
+  world.add(new THREE.Points(pg,pm));
+  var cCool=new THREE.Color(0x38d6ff), cHot=new THREE.Color(0xff9a3c), cTmp=new THREE.Color();
+  function envelope(x){
+    if(x< -1.35) return 0;
+    var e=Math.sqrt((x+1.35)/0.35); if(e>2.0) e=2.0;
+    if(x>1.1){ e*=Math.max(0,1-(x-1.1)/3.5); }
+    return e;
+  }
+  function placeParticles(){
+    for(var k=0;k<N;k++){
+      var p=base[k], env=envelope(p.x), r=p.r, hot=0;
+      if(r<env){ r=env+p.r*0.18; hot = p.x<0.9 ? Math.max(0,1-(p.x+1.35)/2.4) : 0; }
+      pos[k*3]=p.x; pos[k*3+1]=r*Math.cos(p.th); pos[k*3+2]=r*Math.sin(p.th);
+      cTmp.copy(cCool).lerp(cHot,hot); col[k*3]=cTmp.r; col[k*3+1]=cTmp.g; col[k*3+2]=cTmp.b;
+    }
+    pg.attributes.position.needsUpdate=true; pg.attributes.color.needsUpdate=true;
+  }
+
+  /* lights */
+  scene.add(new THREE.AmbientLight(0x6688cc,.6));
+  var key=new THREE.PointLight(0x38d6ff,1.4,30); key.position.set(3,4,5); scene.add(key);
+  var heatL=new THREE.PointLight(0xff8a2a,2.2,6); heatL.position.set(-1.8,0,0); world.add(heatL);
+
+  world.rotation.y=-0.45; world.rotation.x=0.12;
+
+  function resize(){
+    var w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return;
+    renderer.setSize(w,h,false); camera.aspect=w/h;
+    camera.position.z = w/h < 1.1 ? 9.6 : 8.2;
+    camera.updateProjectionMatrix();
+  }
+  resize(); addEventListener('resize',resize);
+
+  var mx=0,my=0;
+  if(finePointer) addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;});
+
+  placeParticles();
+  if(reduce){ renderer.render(scene,camera); return; }
+
+  var last=performance.now(), visible=true, t=0;
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(canvas); }
+  function tick(now){
+    requestAnimationFrame(tick);
+    var dt=Math.min(.05,(now-last)/1000); last=now;
+    if(!visible) return;
+    t+=dt;
+    for(var k=0;k<N;k++){ var p=base[k]; p.x+=p.v*dt; if(p.x>6){p.x=-6; p.r=Math.sqrt(Math.random())*2.6;} }
+    placeParticles();
+    body.rotation.x=t*0.35; wire.material.opacity=.45+.15*Math.sin(t*2);
+    shockMat.opacity=.10+.05*Math.sin(t*3.1);
+    shield.material.opacity=.7+.2*Math.sin(t*5.3);
+    heatL.intensity=2+.6*Math.sin(t*5.3);
+    world.rotation.y += ((-0.45+mx*0.6)-world.rotation.y)*0.04;
+    world.rotation.x += ((0.12+my*0.4)-world.rotation.x)*0.04;
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>
